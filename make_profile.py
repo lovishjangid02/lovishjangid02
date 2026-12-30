@@ -140,10 +140,15 @@ def header():
                 for i, bit in enumerate(row):
                     if bit == "1":
                         fill = random.choice([ACC, ACC, ACC2])
-                        twinkle = (f'<animate attributeName="opacity" values="1;0.35;1" dur="{random.uniform(1.5,3):.1f}s" repeatCount="indefinite"/>'
-                                   if random.random() < 0.15 else "")
-                        out += (f'<rect x="{nx+(col+i)*cell:.1f}" y="{104+r*cell:.1f}" width="{cell-2:.1f}" height="{cell-2:.1f}" '
-                                f'rx="2" fill="{fill}">{twinkle}</rect>')
+                        px, py = nx + (col+i)*cell, 104 + r*cell
+                        dx = random.uniform(30, W-50) - px      # where this pixel flies to
+                        dy_ = random.uniform(50, 96 + 7*cell) - py
+                        move = ('dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.22;0.72;0.92;1" '
+                                'keySplines="0.2 0.8 0.2 1;0 0 1 1;0.7 0 0.8 0.2;0 0 1 1"')
+                        away = f"{dx:.0f} {dy_:.0f}"
+                        out += (f'<rect x="{px:.1f}" y="{py:.1f}" width="{cell-2:.1f}" height="{cell-2:.1f}" rx="2" fill="{fill}">'
+                                f'<animateTransform attributeName="transform" type="translate" values="{away};0 0;0 0;{away};{away}" {move}/>'
+                                f'<animate attributeName="opacity" values="0.25;1;1;0.25;0.25" {move}/></rect>')
         col += 4 if c == " " else 6
     out += text(x, 236+dy, ROLE, 16, TXT, 'font-weight="bold"')
     out += text(x, 262+dy, LOCATION, 13, DIM)
