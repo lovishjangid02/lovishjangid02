@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" /><img src="./assets/header-dark.svg" width="100%" alt="LOVISH: Computer Science Student | Full-Stack Developer. Jaipur, Rajasthan, India" /></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" /><img src="./assets/banner-dark.svg" width="100%" alt="LOVISH: Computer Science Student | Full-Stack Developer. Jaipur, Rajasthan, India" /></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" /><img src="./assets/about-dark.svg" width="100%" alt="About me: Seeking software development internships; Python Programming Intern, GRRAS Solutions (2026); SanchayX, EduPortal, SkyWatch and more; Top 8 at PIET hackathon, plus several more; B.Tech CSE, Arya College of Engineering '29" /></picture>
 

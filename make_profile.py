@@ -325,7 +325,7 @@ def save(name, body):
 os.makedirs("assets", exist_ok=True)
 links = {k: v for k, v in LINKS.items() if v}
 if not links: links = {"GitHub": f"https://github.com/{USERNAME}"}
-cards = [("header", header), ("about", about), ("stack", stack), ("stats", stats),
+cards = [("banner", header), ("about", about), ("stack", stack), ("stats", stats),
          ("skyline", skyline), ("projects", projects), ("footer", footer)]
 for theme, colors in THEMES.items():
     globals().update(colors)
@@ -342,7 +342,7 @@ def pic(name, alt, width="100%"):
 repo_links = " &nbsp; ".join(f'<a href="{u}">{escape(n)} ↗</a>' for n, _, _, u in PROJECTS if u)
 open("README.md", "w", encoding="utf-8").write("\n\n".join(x for x in [
     '<div align="center">',
-    pic("header", f"{NAME}: {ROLE}. {LOCATION}"),
+    pic("banner", f"{NAME}: {ROLE}. {LOCATION}"),
     pic("about", "About me: " + "; ".join(v for _, v in ABOUT)),
     pic("stack", "Tech stack: " + ", ".join(i for g in STACK.values() for i in g)),
     pic("stats", "GitHub statistics and most used languages"),
